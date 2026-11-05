@@ -32,6 +32,7 @@
       el('header', { class: 'card-head' },
         el('span', { class: 'card-no', text: `No.${String(puzzle.no).padStart(2, '0')}` }),
         el('h1', { class: 'card-title', text: puzzle.title })),
+      puzzle.scene ? figure(puzzle.scene, 'scene') : null,
       paragraphs(puzzle.question, 'question'),
       puzzle.figure ? figure(puzzle.figure) : null);
   }

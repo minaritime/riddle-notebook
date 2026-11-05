@@ -242,6 +242,16 @@ h1, h2 { margin: 0; font-weight: 400; }
 .figure svg { display: block; width: 100%; height: auto; }
 .figure .fig-label rect { fill: var(--label); stroke: var(--ink-soft); stroke-width: 1; }
 .figure .fig-text { fill: var(--ink); font-family: var(--font-body); }
+.figure-scene { max-width: 360px; margin: 4px auto 14px; color: var(--ink-soft); }
+.figure .fig-accent { fill: var(--accent); }
+.figure text.fig-accent { fill: var(--accent); font-weight: 700; }
+.figure .fig-dark { fill: rgba(47, 36, 26, 0.78); }
+.figure .fig-milk { fill: #fbf7ec; }
+.figure .fig-glow { fill: rgba(226, 170, 70, 0.28); }
+.figure .fig-board { fill: #2f3d33; }
+.figure .fig-chalk { fill: #f2efe4; }
+.figure .fig-chalktext { fill: #f2efe4; font-family: var(--font-hand); }
+.figure .fig-stripe { fill: rgba(162, 58, 38, 0.55); }
 .figure .match line { stroke: var(--match); stroke-width: 6; stroke-linecap: round; }
 .figure .match-head circle { fill: var(--match-head); }
 

@@ -39,8 +39,8 @@
   }
 
   /* 빌드된 문제 데이터에서 온 그림만 넣는다 (사용자 입력 아님). */
-  function figure(svgMarkup) {
-    const wrap = el('figure', { class: 'figure' });
+  function figure(svgMarkup, variant) {
+    const wrap = el('figure', { class: variant ? `figure figure-${variant}` : 'figure' });
     wrap.innerHTML = svgMarkup;
     return wrap;
   }
