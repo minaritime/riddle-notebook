@@ -17,8 +17,6 @@
   --memo-ink: #2d4c8a;
   --gold: #b88a2c;
   --label: #f7efda;
-  --match: #c99a5b;
-  --match-head: #b33a24;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 14px 30px rgba(20, 12, 6, 0.35);
   --font-body: 'Gowun Batang', 'Batang', serif;
   --font-hand: 'Nanum Pen Script', 'Gowun Batang', cursive;
@@ -100,13 +98,12 @@ h1, h2 { margin: 0; font-weight: 400; }
 
 .stats { display: flex; flex-wrap: wrap; gap: 8px 26px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 8px 0; }
 
-.stat { display: flex; align-items: baseline; gap: 8px; }
+.stat { display: flex; align-items: center; gap: 8px; }
 .stat-label { font-size: 13px; color: var(--ink-soft); }
 .stat-value { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-hand); font-size: 30px; line-height: 1; }
 
 .icon { display: inline-flex; width: 1em; height: 1em; }
-.icon svg { width: 100%; height: 100%; }
-.icon-coin { color: var(--gold); }
+.icon img { width: 100%; height: 100%; object-fit: contain; }
 
 .unlock-note { margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); }
 .unlock-note.is-ready { color: var(--accent); font-weight: 700; }
@@ -238,22 +235,9 @@ h1, h2 { margin: 0; font-weight: 400; }
 
 .question { margin: 0 0 12px; line-height: 30px; }
 
-.figure { margin: 16px auto 4px; max-width: 340px; color: var(--ink); }
-.figure svg { display: block; width: 100%; height: auto; }
-.figure .fig-label rect { fill: var(--label); stroke: var(--ink-soft); stroke-width: 1; }
-.figure .fig-text { fill: var(--ink); font-family: var(--font-body); }
-.figure-scene { max-width: 360px; margin: 4px auto 14px; color: var(--ink-soft); }
-.figure .fig-accent { fill: var(--accent); }
-.figure text.fig-accent { fill: var(--accent); font-weight: 700; }
-.figure .fig-dark { fill: rgba(47, 36, 26, 0.78); }
-.figure .fig-milk { fill: #fbf7ec; }
-.figure .fig-glow { fill: rgba(226, 170, 70, 0.28); }
-.figure .fig-board { fill: #2f3d33; }
-.figure .fig-chalk { fill: #f2efe4; }
-.figure .fig-chalktext { fill: #f2efe4; font-family: var(--font-hand); }
-.figure .fig-stripe { fill: rgba(162, 58, 38, 0.55); }
-.figure .match line { stroke: var(--match); stroke-width: 6; stroke-linecap: round; }
-.figure .match-head circle { fill: var(--match-head); }
+.figure { margin: 18px auto 6px; }
+.figure-scene { margin: 2px auto 16px; }
+.figure img { display: block; width: auto; height: auto; max-width: min(100%, 560px); max-height: 340px; margin: 0 auto; }
 
 .memo-canvas { position: absolute; inset: 0; pointer-events: none; touch-action: auto; z-index: 2; }
 .memo-canvas.is-on { pointer-events: auto; touch-action: none; cursor: crosshair; }
