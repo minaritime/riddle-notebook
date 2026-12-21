@@ -37,6 +37,16 @@
       puzzle.figure ? figure(puzzle.figure) : null);
   }
 
+  /** 힌트를 열면 화면을 다시 그리므로, 적던 답을 읽어 두었다가 되돌려 놓는다 */
+  function openHintKeepingAnswer(ctx, puzzle) {
+    const before = document.querySelector('.answer-form');
+    const draft = before ? new FormData(before).get('answer') : null;
+    ctx.update((s) => G.openHint(s, puzzle.id), { keepScroll: true, afterRender: () => {
+      const field = document.querySelector('.answer-form')?.elements.answer;
+      if (field && draft) field.value = draft;
+    } });
+  }
+
   function hintPanel(ctx, puzzle) {
     const state = ctx.getState();
     const p = G.progressOf(state, puzzle.id);
@@ -53,7 +63,7 @@
           el('button', {
             class: 'btn btn-ghost', type: 'button', disabled: !affordable,
             text: `힌트 ${i + 1} 보기${costText}`,
-            onclick: () => ctx.update((s) => G.openHint(s, puzzle.id)),
+            onclick: () => openHintKeepingAnswer(ctx, puzzle),
           }),
           affordable ? null : el('span', { class: 'hint-note', text: '코인이 없습니다' }));
       }
@@ -173,8 +183,8 @@
       topBar(ctx, puzzle, bundle),
       card,
       el('div', { class: 'toolbar-slot' }),
-      el('section', { class: 'hint-section', 'aria-label': '힌트' }, el('h2', { class: 'section-label' }, icon('bulb'), '힌트'), hintPanel(ctx, puzzle)),
-      solved ? resultPanel(ctx, puzzle) : answerForm(ctx, puzzle));
+      solved ? resultPanel(ctx, puzzle) : answerForm(ctx, puzzle),
+      el('section', { class: 'hint-section', 'aria-label': '힌트' }, el('h2', { class: 'section-label' }, icon('bulb'), '힌트'), hintPanel(ctx, puzzle)));
     activeMemo = root.RiddleMemo.attach(card, puzzle.id);
     app.querySelector('.toolbar-slot').replaceWith(toolbar(activeMemo, memoState));
   }
