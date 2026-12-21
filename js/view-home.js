@@ -5,6 +5,8 @@
   const { el, stars, icon } = root.RiddleDom;
   const G = root.RiddleGame;
 
+  const HUB_URL = 'https://minaritime.github.io/';
+
   function statBlock(label, value, iconName) {
     return el('div', { class: 'stat' },
       el('span', { class: 'stat-label', text: label }),
@@ -15,6 +17,7 @@
     const state = ctx.getState();
     const total = Object.keys(ctx.data.puzzles).length;
     return el('header', { class: 'masthead' },
+      el('a', { class: 'back', href: HUB_URL, text: '← 메인화면' }),
       el('h1', { class: 'title' }, '수수께끼 수첩', el('span', { class: 'tentative', text: '가제' })),
       el('div', { class: 'stats' },
         statBlock('푼 문제', `${G.solvedCount(state)} / ${total}`),
